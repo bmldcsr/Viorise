@@ -3,1166 +3,665 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viorise Store - Premium Lifestyle & Fashion</title>
+    <title>Viorise Store — Premium Fashion & Lifestyle</title>
+    <meta name="description" id="metaDesc" content="Koleksi fashion, jam tangan, sepatu, aksesoris, dan perangkat audio minimalis modern dari Viorise Store. Pesan cepat via WhatsApp.">
     
-    <!-- SEO & Social Media Preview (Open Graph) -->
-    <meta name="description" content="Temukan koleksi produk fashion dan aksesoris estetis terbaik untuk menunjang gaya hidup modernmu di Viorise Store.">
-    <meta property="og:title" content="Viorise Store - Premium Lifestyle & Fashion">
-    <meta property="og:description" content="Katalog resmi produk pilihan Viorise. Pesan mudah dan cepat langsung via WhatsApp.">
+    <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website">
-
-    <style>
-        /* --- Reset & Base Styles --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #121214;
-            color: #ffffff;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* --- Header & Navigation --- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 16px 8%;
-            background: rgba(18, 18, 20, 0.85);
-            backdrop-filter: blur(12px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-decoration: none;
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        nav a {
-            color: #b0b0b8;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 15px;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #ff7eb3;
-        }
-
-        .cart-nav-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .cart-nav-btn:hover {
-            border-color: #ff7eb3;
-            background: rgba(255, 126, 179, 0.1);
-        }
-
-        .cart-badge {
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            color: white;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 12px;
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            min-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 110px 20px 60px;
-            background: radial-gradient(circle at top center, #2d1b3e 0%, #121214 65%);
-        }
-
-        .hero-tag {
-            background: rgba(255, 126, 179, 0.15);
-            color: #ff7eb3;
-            border: 1px solid rgba(255, 126, 179, 0.3);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            font-weight: 800;
-            line-height: 1.2;
-            max-width: 780px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: #a0a0a8;
-            max-width: 580px;
-            margin-bottom: 35px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .cta-btn {
-            padding: 14px 34px;
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(255, 117, 140, 0.35);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.55);
-        }
-
-        .secondary-btn {
-            padding: 14px 30px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-
-        .secondary-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        /* --- Keunggulan Brand (Trust Badges) --- */
-        .features-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            padding: 30px 8%;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .feature-icon {
-            font-size: 24px;
-            background: rgba(255, 126, 179, 0.12);
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .feature-text h4 {
-            font-size: 15px;
-            color: #fff;
-        }
-
-        .feature-text p {
-            font-size: 13px;
-            color: #8e8e98;
-        }
-
-        /* --- Section General --- */
-        section {
-            padding: 80px 8%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-title {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .section-subtitle {
-            color: #a0a0a8;
-            font-size: 15px;
-        }
-
-        /* --- Products Grid --- */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 28px;
-        }
-
-        .product-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 18px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 126, 179, 0.4);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-        }
-
-        .product-img-container {
-            width: 100%;
-            height: 220px;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #1c1c21;
-            margin-bottom: 16px;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .product-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(18, 18, 20, 0.8);
-            backdrop-filter: blur(6px);
-            color: #ff7eb3;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 126, 179, 0.3);
-        }
-
-        .product-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .product-card:hover img {
-            transform: scale(1.08);
-        }
-
-        .product-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #fff;
-        }
-
-        .product-desc {
-            font-size: 13px;
-            color: #9898a2;
-            margin-bottom: 14px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .product-price {
-            font-size: 18px;
-            color: #ff7eb3;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .buy-btn {
-            width: 100%;
-            padding: 11px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: white;
-            font-weight: 600;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .product-card:hover .buy-btn {
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            border-color: transparent;
-        }
-
-        /* --- Modal Pilih Varian / Detail Produk --- */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(6px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 3000;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #1a1a1f;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            max-width: 460px;
-            width: 100%;
-            padding: 25px;
-            position: relative;
-            animation: popIn 0.25s ease;
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 16px;
-            right: 18px;
-            background: none;
-            border: none;
-            color: #a0a0a8;
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        .modal-img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 16px;
-        }
-
-        .variant-group {
-            margin: 15px 0;
-        }
-
-        .variant-group label {
-            display: block;
-            font-size: 13px;
-            color: #b0b0b8;
-            margin-bottom: 8px;
-        }
-
-        .variant-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .variant-chip {
-            padding: 6px 14px;
-            background: #25252c;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .variant-chip.selected {
-            background: rgba(255, 126, 179, 0.2);
-            border-color: #ff7eb3;
-            color: #ff7eb3;
-            font-weight: 600;
-        }
-
-        /* --- Trending TikTok Section --- */
-        .tiktok-section {
-            background: rgba(255, 255, 255, 0.015);
-        }
-
-        .tiktok-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 820px;
-            margin: 0 auto;
-        }
-
-        .tiktok-wrapper {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 14px;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* --- Cart & Checkout Section --- */
-        .cart-wrapper {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 35px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .cart-items-list {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 18px;
-            padding: 22px;
-            height: fit-content;
-        }
-
-        .cart-empty {
-            text-align: center;
-            color: #8e8e98;
-            padding: 45px 15px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            padding: 16px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .cart-item:last-child {
-            border-bottom: none;
-        }
-
-        .cart-item-info h4 {
-            font-size: 15px;
-            color: #fff;
-        }
-
-        .cart-item-variant {
-            font-size: 12px;
-            color: #9898a2;
-            margin: 2px 0 4px;
-        }
-
-        .cart-item-price {
-            font-size: 14px;
-            color: #ff7eb3;
-            font-weight: 600;
-        }
-
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .qty-btn {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: #1e1e24;
-            color: #fff;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .qty-btn:hover {
-            border-color: #ff7eb3;
-        }
-
-        .cart-summary {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 25px;
-            height: fit-content;
-        }
-
-        .cart-summary h3 {
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 18px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            color: #b0b0b8;
-            font-size: 13px;
-        }
-
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 11px 13px;
-            background: #1b1b20;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: white;
-            font-size: 14px;
-        }
-
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            border-color: #ff7eb3;
-            outline: none;
-        }
-
-        .total-price-box {
-            display: flex;
-            justify-content: space-between;
-            font-size: 18px;
-            font-weight: 700;
-            margin: 18px 0 6px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .total-price-box span:last-child {
-            color: #ff7eb3;
-        }
-
-        .shipping-note {
-            font-size: 12px;
-            color: #8e8e98;
-            margin-bottom: 18px;
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: white;
-            border: none;
-            padding: 13px 20px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 15px;
-            width: 100%;
-            transition: opacity 0.3s, transform 0.2s;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-        }
-
-        /* --- Toast Notification --- */
-        .toast {
-            position: fixed;
-            bottom: 85px;
-            right: 25px;
-            background: #1f1f26;
-            border-left: 4px solid #ff7eb3;
-            color: #fff;
-            padding: 14px 20px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            font-size: 14px;
-            z-index: 4000;
-            transform: translateX(130%);
-            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .toast.show {
-            transform: translateX(0);
-        }
-
-        /* --- Floating WhatsApp Button --- */
-        .floating-wa {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background: #25D366;
-            color: white;
-            padding: 12px 18px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-            z-index: 2000;
-            transition: transform 0.3s;
-        }
-
-        .floating-wa:hover {
-            transform: scale(1.05);
-        }
-
-        /* --- Footer --- */
-        footer {
-            background: #0d0d0f;
-            padding: 50px 8% 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 35px;
-            margin-bottom: 35px;
-        }
-
-        .footer-col h4 {
-            font-size: 16px;
-            margin-bottom: 14px;
-            color: #fff;
-        }
-
-        .footer-col p, .footer-col a {
-            font-size: 14px;
-            color: #8e8e98;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .footer-col a:hover {
-            color: #ff7eb3;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: #666;
-            font-size: 13px;
-        }
-
-        /* --- Responsive Mobile --- */
-        @media (max-width: 850px) {
-            header {
-                padding: 14px 5%;
-            }
-
-            nav {
-                gap: 14px;
-            }
-
-            nav a.hide-mobile {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            section {
-                padding: 60px 5%;
-            }
-
-            .cart-wrapper {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <meta property="og:title" id="ogTitle" content="Viorise Store — Premium Fashion & Lifestyle">
+    <meta property="og:description" id="ogDesc" content="Upgrade gaya harianmu bersama Viorise Store. Katalog resmi dengan pengiriman ke seluruh Indonesia.">
+    <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80">
+
+    <!-- Favicon SVG Inline -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff758c'/%3E%3Cstop offset='100%25' stop-color='%23ff7eb3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23121214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='url(%23g)'%3EV%3C/text%3E%3C/svg%3E">
+
+    <!-- Schema.org JSON-LD Dinamis -->
+    <script type="application/ld+json" id="productSchema">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Viorise Store",
+      "description": "Toko fashion, jam tangan, sepatu, aksesoris, dan audio minimalis modern."
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header Navigasi -->
-    <header>
-        <a href="#home" class="logo">VIORISE</a>
-        <nav>
-            <a href="#home" class="hide-mobile">Home</a>
-            <a href="#products">Katalog</a>
-            <a href="#trending" class="hide-mobile">Trending</a>
-            <a href="#footer-info" class="hide-mobile">Info & Bantuan</a>
-            <a href="#cart-section" class="cart-nav-btn">
-                🛒 Keranjang <span class="cart-badge" id="cartCount">0</span>
-            </a>
+    <!-- Banner Promo Berjalan -->
+    <div class="promo-ticker" role="region" aria-label="Info Promo">
+        <div class="ticker-track">
+            <span>✨ GRATIS ONGKIR min. belanja Rp 500.000 (Kode: <strong>VIORISE10</strong> untuk diskon 10%)</span>
+            <span>🚚 Pengiriman setiap hari ke seluruh Indonesia via J&amp;T, JNE &amp; SiCepat</span>
+            <span>🛡️ Garansi tukar ukuran &amp; produk cacat maksimal 3 hari setelah barang diterima</span>
+            <span>✨ GRATIS ONGKIR min. belanja Rp 500.000 (Kode: <strong>VIORISE10</strong> untuk diskon 10%)</span>
+        </div>
+    </div>
+
+    <!-- Header & Navigasi Utama -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-left">
+            <button class="mobile-menu-btn" id="openMobileNavBtn" aria-label="Buka menu navigasi">☰</button>
+            <a href="#/" class="logo" data-route="/">VIORISE</a>
+        </div>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+            <a href="#/" data-route="/" class="nav-link active">Shop</a>
+            <a href="#/lookbook" data-route="/lookbook" class="nav-link">Look Book</a>
+            <a href="#/about" data-route="/about" class="nav-link">About</a>
+            <a href="#/faq" data-route="/faq" class="nav-link">FAQ</a>
         </nav>
+
+        <div class="header-actions">
+            <div class="search-box">
+                <label for="headerSearchInput" class="sr-only">Cari produk</label>
+                <input type="search" id="headerSearchInput" placeholder="Cari produk..." autocomplete="off">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+            </div>
+
+            <a href="#/wishlist" data-route="/wishlist" class="icon-action-btn" aria-label="Wishlist">
+                ♡ <span class="badge-pill" id="wishlistBadge">0</span>
+            </a>
+
+            <button type="button" class="icon-action-btn cart-trigger" id="openCartDrawerBtn" aria-label="Buka keranjang belanja">
+                🛒 <span class="badge-pill" id="cartBadge">0</span>
+            </button>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <div class="hero" id="home">
-        <span class="hero-tag">New Collection 2026</span>
-        <h1>Upgrade Gaya Harianmu Bersama <span>Viorise</span></h1>
-        <p>Kurasi produk fashion, jam tangan, dan aksesoris modern dengan desain minimalis dan kualitas terjamin untuk tampilan maksimal setiap hari.</p>
-        <div class="hero-actions">
-            <a href="#products" class="cta-btn">Belanja Sekarang</a>
-            <a href="#trending" class="secondary-btn">Lihat Review TikTok</a>
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Menu Mobile">
+        <div class="drawer-header">
+            <span class="logo">VIORISE</span>
+            <button type="button" class="close-btn" id="closeMobileNavBtn" aria-label="Tutup menu">&times;</button>
         </div>
-    </div>
+        <div class="mobile-nav-links">
+            <a href="#/" data-route="/" class="mobile-nav-item">🛍️ Shop / Katalog</a>
+            <a href="#/lookbook" data-route="/lookbook" class="mobile-nav-item">📸 Look Book</a>
+            <a href="#/about" data-route="/about" class="mobile-nav-item">✨ About Us</a>
+            <a href="#/faq" data-route="/faq" class="mobile-nav-item">❓ FAQ &amp; Bantuan</a>
+            <a href="#/wishlist" data-route="/wishlist" class="mobile-nav-item">♡ Wishlist Saya</a>
+            <a href="#/checkout" data-route="/checkout" class="mobile-nav-item">💳 Halaman Checkout</a>
+            <a href="#/terms" data-route="/terms" class="mobile-nav-item">📄 Syarat &amp; Ketentuan</a>
+        </div>
+    </aside>
 
-    <!-- Trust Badges / Keunggulan Brand -->
-    <div class="features-bar">
-        <div class="feature-item">
-            <div class="feature-icon">✨</div>
-            <div class="feature-text">
-                <h4>Kualitas Terkurasi</h4>
-                <p>Material pilihan & pengecekan sebelum kirim</p>
+    <!-- =========================================================
+         VIEW 1: HALAMAN UTAMA / KATALOG (SHOP)
+         ========================================================= -->
+    <main id="view-shop" class="app-view active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="hero-tag">New Season Collection 2026</span>
+            <h1>Upgrade Gaya Harianmu Bersama <span>Viorise</span></h1>
+            <p>Kurasi fashion, jam tangan, sepatu, dan aksesoris minimalis modern dengan kualitas teruji untuk tampilan maksimal setiap hari.</p>
+            <div class="hero-actions">
+                <a href="#katalog-section" class="cta-btn">Jelajahi Katalog</a>
+                <a href="#/lookbook" data-route="/lookbook" class="secondary-btn">Lihat Look Book</a>
             </div>
-        </div>
-        <div class="feature-item">
-            <div class="feature-icon">🚚</div>
-            <div class="feature-text">
-                <h4>Pengiriman Cepat</h4>
-                <p>Mendukung J&T, JNE, dan SiCepat ke seluruh Indonesia</p>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="features-bar" aria-label="Keunggulan Viorise">
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <div class="feature-text">
+                    <h4>Kualitas Terkurasi</h4>
+                    <p>Material pilihan &amp; lolos QC sebelum kirim</p>
+                </div>
             </div>
-        </div>
-        <div class="feature-item">
-            <div class="feature-icon">🛡️</div>
-            <div class="feature-text">
-                <h4>Garansi Tukar Baru</h4>
-                <p>Jaminan penggantian jika produk cacat saat diterima</p>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-text">
+                    <h4>Pengiriman Seluruh RI</h4>
+                    <p>J&amp;T, JNE, SiCepat &amp; gratis ongkir min. 500rb</p>
+                </div>
             </div>
-        </div>
-        <div class="feature-item">
-            <div class="feature-icon">💬</div>
-            <div class="feature-text">
-                <h4>Order Mudah via WA</h4>
-                <p>Konsultasi ukuran & konfirmasi langsung dengan admin</p>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-text">
+                    <h4>Garansi Tukar 3 Hari</h4>
+                    <p>Tukar ukuran atau produk cacat dengan mudah</p>
+                </div>
             </div>
-        </div>
-    </div>
+            <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <div class="feature-text">
+                    <h4>Order Instan via WA</h4>
+                    <p>Konfirmasi stok &amp; resi langsung dengan admin</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- Katalog Produk -->
-    <section id="products">
-        <div class="section-header">
-            <h2 class="section-title">Koleksi Unggulan</h2>
-            <p class="section-subtitle">Pilih produk favoritmu dan sesuaikan varian sebelum masuk ke keranjang</p>
-        </div>
-
-        <div class="product-grid" id="productGrid">
-            <!-- Kartu produk dirender otomatis lewat JavaScript agar rapi dan mudah dikelola -->
-        </div>
-    </section>
-
-    <!-- Keranjang & Checkout -->
-    <section id="cart-section">
-        <div class="section-header">
-            <h2 class="section-title">Keranjang & Checkout</h2>
-            <p class="section-subtitle">Periksa kembali pesananmu sebelum mengirim detail ke WhatsApp admin</p>
-        </div>
-
-        <div class="cart-wrapper">
-            <div class="cart-items-list" id="cartItemsList">
-                <div class="cart-empty">Keranjang Anda masih kosong. Yuk pilih produk di atas!</div>
+        <!-- Area Katalog Produk -->
+        <section class="catalog-section" id="katalog-section">
+            <div class="section-header">
+                <h2 class="section-title">Katalog Produk</h2>
+                <p class="section-subtitle">Gunakan filter kategori, rentang harga, ukuran, atau urutan untuk menemukan item favoritmu</p>
             </div>
 
-            <div class="cart-summary">
-                <h3>Detail Pengiriman</h3>
-                <form id="checkoutForm" onsubmit="checkoutToWhatsApp(event)">
-                    <div class="form-group">
-                        <label for="custName">Nama Penerima *</label>
-                        <input type="text" id="custName" placeholder="Masukkan nama lengkap Anda" required>
+            <!-- Bar Kategori & Kontrol Mobile -->
+            <div class="catalog-top-bar">
+                <div class="category-chips" id="categoryChips" role="tablist" aria-label="Filter Kategori">
+                    <!-- Diisi via app.js -->
+                </div>
+                <button type="button" class="mobile-filter-trigger" id="openFilterDrawerBtn">
+                    ⚙️ Filter &amp; Urutkan
+                </button>
+            </div>
+
+            <div class="catalog-layout">
+                <!-- Sidebar Filter (Desktop) / Bottom Sheet Drawer (Mobile) -->
+                <div class="drawer-backdrop" id="filterDrawerBackdrop"></div>
+                <aside class="filter-sidebar" id="filterSidebar" aria-label="Filter Produk">
+                    <div class="filter-sidebar-header">
+                        <h3>Filter Produk</h3>
+                        <button type="button" class="close-btn" id="closeFilterDrawerBtn" aria-label="Tutup filter">&times;</button>
                     </div>
-                    <div class="form-group">
-                        <label for="custPhone">Nomor WhatsApp Aktif *</label>
-                        <input type="tel" id="custPhone" placeholder="Contoh: 081234567890" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="custAddress">Alamat Lengkap Pengiriman *</label>
-                        <textarea id="custAddress" rows="3" placeholder="Jalan, No. Rumah, RT/RW, Kecamatan, Kota, Kode Pos" required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="custCourier">Pilih Kurir Pengiriman *</label>
-                        <select id="custCourier" required>
-                            <option value="J&T Express">J&T Express</option>
-                            <option value="JNE Reguler">JNE Reguler</option>
-                            <option value="SiCepat Reguler">SiCepat Reguler</option>
-                        </select>
+
+                    <!-- Filter Rentang Harga -->
+                    <div class="filter-group">
+                        <h4>Rentang Harga</h4>
+                        <div class="filter-options-list" id="priceFilterList">
+                            <label class="radio-label"><input type="radio" name="priceRange" value="all" checked> Semua Harga</label>
+                            <label class="radio-label"><input type="radio" name="priceRange" value="under-200"> Di bawah Rp 200.000</label>
+                            <label class="radio-label"><input type="radio" name="priceRange" value="200-380"> Rp 200.000 – Rp 380.000</label>
+                            <label class="radio-label"><input type="radio" name="priceRange" value="380-560"> Rp 380.000 – Rp 560.000</label>
+                            <label class="radio-label"><input type="radio" name="priceRange" value="above-560"> Rp 560.000+</label>
+                        </div>
                     </div>
 
-                    <div class="total-price-box">
-                        <span>Subtotal Produk:</span>
-                        <span id="cartTotalPriceDisplay">Rp 0</span>
+                    <!-- Filter Ukuran / Varian -->
+                    <div class="filter-group">
+                        <h4>Ukuran / Varian</h4>
+                        <div class="size-filter-grid" id="variantFilterGrid">
+                            <!-- Diisi dinamis via app.js -->
+                        </div>
                     </div>
-                    <p class="shipping-note">*Belum termasuk ongkos kirim (total akhir akan diinfokan admin di WhatsApp).</p>
 
-                    <button type="submit" class="submit-btn">Pesan Sekarang via WhatsApp</button>
-                </form>
+                    <!-- Filter Ketersediaan -->
+                    <div class="filter-group">
+                        <h4>Ketersediaan</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="inStockOnlyCheckbox"> Hanya yang tersedia (Ready Stock)
+                        </label>
+                    </div>
+
+                    <div class="filter-sidebar-footer">
+                        <button type="button" class="secondary-btn full-width" id="resetFilterSidebarBtn">Reset Filter</button>
+                        <button type="button" class="cta-btn full-width mobile-only-apply" id="applyMobileFilterBtn">Terapkan</button>
+                    </div>
+                </aside>
+
+                <!-- Konten Utama Katalog -->
+                <div class="catalog-main">
+                    <!-- Toolbar Jumlah Hasil & Sorting -->
+                    <div class="catalog-toolbar">
+                        <p class="result-count-text" id="resultCountText">Menampilkan 0 dari 0 produk</p>
+                        <div class="sort-control">
+                            <label for="sortSelect">Urutkan:</label>
+                            <select id="sortSelect">
+                                <option value="featured">Unggulan</option>
+                                <option value="newest">Terbaru</option>
+                                <option value="oldest">Terlama</option>
+                                <option value="bestseller">Terlaris</option>
+                                <option value="rating">Rating Tertinggi</option>
+                                <option value="price-asc">Harga Terendah</option>
+                                <option value="price-desc">Harga Tertinggi</option>
+                                <option value="name-asc">Nama A–Z</option>
+                                <option value="name-desc">Nama Z–A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Chip Filter Aktif -->
+                    <div class="active-filters-bar" id="activeFiltersBar" hidden>
+                        <div class="active-chips-container" id="activeChipsContainer"></div>
+                        <button type="button" class="clear-all-link" id="clearAllFiltersBtn">Reset Filter</button>
+                    </div>
+
+                    <!-- Grid Kartu Produk -->
+                    <div class="product-grid" id="productGrid">
+                        <!-- Diisi via app.js -->
+                    </div>
+
+                    <!-- Empty State Saat Tidak Ada Hasil -->
+                    <div class="empty-state-box" id="emptyProductState" hidden>
+                        <div class="empty-icon">🔎</div>
+                        <h3>Produk tidak ditemukan</h3>
+                        <p>Coba ubah kata kunci pencarian atau hapus beberapa filter yang aktif.</p>
+                        <button type="button" class="cta-btn" id="emptyResetBtn">Reset Semua Filter</button>
+                    </div>
+
+                    <!-- Tombol Muat Lebih Banyak -->
+                    <div class="load-more-wrapper" id="loadMoreWrapper" hidden>
+                        <button type="button" class="secondary-btn" id="loadMoreBtn">Muat Lebih Banyak</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending on TikTok -->
+        <section class="tiktok-section" id="trending">
+            <div class="section-header">
+                <h2 class="section-title">Trending on TikTok</h2>
+                <p class="section-subtitle">Lihat tampilan asli produk Viorise dalam penggunaan sehari-hari</p>
+            </div>
+            <div class="tiktok-grid">
+                <div class="tiktok-wrapper">
+                    <iframe
+                        src="https://www.tiktok.com/player/v1/7500644734814129414?rel=0&autoplay=0"
+                        title="Review Produk Viorise 1"
+                        width="325"
+                        height="540"
+                        loading="lazy"
+                        allow="fullscreen; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="tiktok-wrapper">
+                    <iframe
+                        src="https://www.tiktok.com/player/v1/7643454598908349714?rel=0&autoplay=0"
+                        title="Review Produk Viorise 2"
+                        width="325"
+                        height="540"
+                        loading="lazy"
+                        allow="fullscreen; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: DETAIL PRODUK (HASH ROUTING #/produk/:id)
+         ========================================================= -->
+    <main id="view-product-detail" class="app-view" hidden>
+        <div class="container page-padding">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#/" data-route="/">Shop</a>
+                <span>/</span>
+                <span id="detailBreadcrumbCategory">Kategori</span>
+                <span>/</span>
+                <span id="detailBreadcrumbName">Nama Produk</span>
+            </nav>
+
+            <div class="product-detail-grid" id="productDetailContainer">
+                <!-- Dirender dinamis via app.js -->
+            </div>
+
+            <!-- Produk Terkait -->
+            <section class="related-products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Produk Terkait</h2>
+                    <p class="section-subtitle">Pilihan lain yang serasi dengan gaya kamu</p>
+                </div>
+                <div class="product-grid" id="relatedProductsGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 3: HALAMAN KERANJANG & CHECKOUT PENUH (#/checkout)
+         ========================================================= -->
+    <main id="view-checkout" class="app-view" hidden>
+        <div class="container page-padding">
+            <div class="section-header">
+                <h2 class="section-title">Keranjang &amp; Checkout</h2>
+                <p class="section-subtitle">Lengkapi detail pengiriman, gunakan kode voucher, dan kirim pesanan langsung ke WhatsApp admin</p>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Daftar Item Keranjang -->
+                <div class="checkout-card">
+                    <div class="checkout-card-header">
+                        <h3>Item Belanjaan</h3>
+                        <button type="button" class="text-danger-btn" id="clearFullCartBtn">Kosongkan Keranjang</button>
+                    </div>
+                    <div id="fullCartItemsContainer"></div>
+                </div>
+
+                <!-- Ringkasan & Form Pengiriman -->
+                <div class="checkout-card">
+                    <h3>Detail Pengiriman &amp; Pembayaran</h3>
+
+                    <!-- Input Kode Voucher -->
+                    <div class="voucher-box">
+                        <label for="voucherInput">Kode Voucher Promo</label>
+                        <div class="voucher-input-row">
+                            <input type="text" id="voucherInput" placeholder="Contoh: VIORISE10 atau ONGKIRHEMAT">
+                            <button type="button" class="secondary-btn" id="applyVoucherBtn">Pakai</button>
+                        </div>
+                        <p class="voucher-feedback" id="voucherFeedback" aria-live="polite"></p>
+                    </div>
+
+                    <form id="checkoutForm" novalidate>
+                        <div class="form-group">
+                            <label for="custName">Nama Penerima *</label>
+                            <input type="text" id="custName" placeholder="Nama lengkap penerima" required>
+                            <span class="field-error" id="errCustName"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custPhone">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="custPhone" placeholder="Contoh: 081234567890" required>
+                            <span class="field-error" id="errCustPhone"></span>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="custRegion">Wilayah Tujuan *</label>
+                                <select id="custRegion" required>
+                                    <!-- Diisi dari TARIF_ONGKIR di products.js -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="custCourier">Kurir Pengiriman *</label>
+                                <select id="custCourier" required>
+                                    <option value="J&T Express">J&amp;T Express</option>
+                                    <option value="JNE Reguler">JNE Reguler</option>
+                                    <option value="SiCepat Reguler">SiCepat Reguler</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custAddress">Alamat Lengkap *</label>
+                            <textarea id="custAddress" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos" required></textarea>
+                            <span class="field-error" id="errCustAddress"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custNote">Catatan Pembeli (Opsional)</label>
+                            <input type="text" id="custNote" placeholder="Contoh: Tolong bungkus kado / kirim sore hari">
+                        </div>
+
+                        <label class="checkbox-label remember-box">
+                            <input type="checkbox" id="rememberCustomerCheckbox" checked>
+                            Simpan nama, nomor WA, dan alamat untuk pesanan berikutnya
+                        </label>
+
+                        <!-- Rincian Biaya -->
+                        <div class="price-breakdown">
+                            <div class="breakdown-row">
+                                <span>Subtotal Produk</span>
+                                <span id="summarySubtotal">Rp 0</span>
+                            </div>
+                            <div class="breakdown-row discount-row" id="summaryDiscountRow" hidden>
+                                <span>Diskon Voucher (<span id="summaryVoucherCode"></span>)</span>
+                                <span id="summaryDiscount">- Rp 0</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span>Estimasi Ongkos Kirim</span>
+                                <span id="summaryShipping">Rp 0</span>
+                            </div>
+                            <div class="breakdown-row total-final">
+                                <span>Total Akhir</span>
+                                <span id="summaryGrandTotal">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="wa-submit-btn">
+                            💬 Kirim Pesanan via WhatsApp
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Trending on TikTok -->
-    <section class="tiktok-section" id="trending">
-        <div class="section-header">
-            <h2 class="section-title">Trending on TikTok</h2>
-            <p class="section-subtitle">Lihat tampilan asli produk Viorise dalam penggunaan sehari-hari</p>
-        </div>
-
-        <div class="tiktok-grid">
-            <div class="tiktok-wrapper">
-                <iframe 
-                    src="https://www.tiktok.com/player/v1/7500644734814129414?rel=0&autoplay=0" 
-                    style="width: 100%; height: 540px; border: none; border-radius: 12px;" 
-                    loading="lazy"
-                    allow="fullscreen; encrypted-media; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+    <!-- =========================================================
+         VIEW 4: WISHLIST (#/wishlist)
+         ========================================================= -->
+    <main id="view-wishlist" class="app-view" hidden>
+        <div class="container page-padding">
+            <div class="section-header">
+                <h2 class="section-title">Wishlist Saya</h2>
+                <p class="section-subtitle">Produk favorit yang kamu simpan untuk dibeli nanti</p>
             </div>
-
-            <div class="tiktok-wrapper">
-                <iframe 
-                    src="https://www.tiktok.com/player/v1/7643454598908349714?rel=0&autoplay=0" 
-                    style="width: 100%; height: 540px; border: none; border-radius: 12px;" 
-                    loading="lazy"
-                    allow="fullscreen; encrypted-media; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+            <div class="product-grid" id="wishlistGrid"></div>
+            <div class="empty-state-box" id="emptyWishlistState" hidden>
+                <div class="empty-icon">♡</div>
+                <h3>Wishlist kamu masih kosong</h3>
+                <p>Klik ikon hati pada kartu produk untuk menyimpannya di sini.</p>
+                <a href="#/" data-route="/" class="cta-btn">Jelajahi Produk</a>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Modal Pilih Varian Produk -->
-    <div class="modal-overlay" id="productModal">
+    <!-- =========================================================
+         VIEW 5: LOOK BOOK (#/lookbook)
+         ========================================================= -->
+    <main id="view-lookbook" class="app-view" hidden>
+        <div class="container page-padding">
+            <div class="section-header">
+                <h2 class="section-title">Viorise Look Book 2026</h2>
+                <p class="section-subtitle">Inspirasi padu padan gaya minimalis dan streetwear modern. Klik foto untuk memperbesar.</p>
+            </div>
+            <div class="lookbook-grid" id="lookbookGrid"></div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 6: ABOUT US (#/about)
+         ========================================================= -->
+    <main id="view-about" class="app-view" hidden>
+        <div class="container page-padding narrow-container">
+            <div class="section-header">
+                <span class="hero-tag">Our Story</span>
+                <h2 class="section-title">Tentang Viorise Store</h2>
+            </div>
+            <div class="content-card">
+                <p><strong>Viorise Store</strong> lahir dari keyakinan bahwa tampil rapi, modern, dan percaya diri tidak harus rumit. Kami mengkurasi pilihan produk fashion, jam tangan, sepatu, aksesoris, hingga perangkat audio harian dengan estetika minimalis dan daya tahan tinggi.</p>
+                <p>Setiap item yang masuk ke katalog Viorise melalui tahap pemeriksaan kualitas fisik (<em>Quality Control</em>) sebelum dikirimkan ke tangan pelanggan di seluruh Indonesia.</p>
+                <div class="about-stats-grid">
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>Foto &amp; Kualitas Terkurasi</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>4.9/5</h3>
+                        <p>Rating Kepuasan Pelanggan</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>3 Hari</h3>
+                        <p>Garansi Tukar Ukuran &amp; Cacat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 7: FAQ (#/faq)
+         ========================================================= -->
+    <main id="view-faq" class="app-view" hidden>
+        <div class="container page-padding narrow-container">
+            <div class="section-header">
+                <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
+                <p class="section-subtitle">Panduan cara pemesanan, pengiriman, dan kebijakan penukaran barang</p>
+            </div>
+            <div class="faq-accordion" id="faqAccordion"></div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 8: SYARAT & KETENTUAN (#/terms)
+         ========================================================= -->
+    <main id="view-terms" class="app-view" hidden>
+        <div class="container page-padding narrow-container">
+            <div class="section-header">
+                <h2 class="section-title">Syarat &amp; Ketentuan</h2>
+            </div>
+            <div class="content-card terms-list">
+                <h4>1. Pemesanan &amp; Ketersediaan Stok</h4>
+                <p>Pesanan diproses setelah pembeli mengirimkan rincian order ke WhatsApp resmi Viorise dan menyelesaikan pembayaran sesuai metode yang disepakati.</p>
+                <h4>2. Pengiriman Barang</h4>
+                <p>Pembayaran yang terkonfirmasi sebelum pukul 15.00 WIB akan dikirim pada hari kerja yang sama melalui J&amp;T Express, JNE, atau SiCepat.</p>
+                <h4>3. Kebijakan Penukaran &amp; Garansi</h4>
+                <p>Penukaran ukuran atau klaim produk cacat berlaku maksimal 3x24 jam setelah paket diterima berdasarkan status resi, wajib melampirkan video <em>unboxing</em> utuh tanpa jeda.</p>
+                <h4>4. Kode Promo &amp; Gratis Ongkir</h4>
+                <p>Gratis ongkir otomatis berlaku untuk subtotal belanja minimal Rp 500.000. Kode voucher promo hanya dapat digunakan satu kali per transaksi.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 9: HALAMAN 404 (PRODUK / HALAMAN TIDAK DITEMUKAN)
+         ========================================================= -->
+    <main id="view-404" class="app-view" hidden>
+        <div class="container page-padding">
+            <div class="empty-state-box">
+                <div class="empty-icon">404</div>
+                <h3>Halaman atau Produk Tidak Ditemukan</h3>
+                <p>Tautan yang kamu buka mungkin sudah kedaluwarsa atau produk telah dihapus dari katalog.</p>
+                <a href="#/" data-route="/" class="cta-btn">Kembali ke Katalog Utama</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         CART DRAWER (SLIDE DARI KANAN)
+         ========================================================= -->
+    <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja">
+        <div class="drawer-header">
+            <h3>🛒 Keranjang (<span id="drawerCartCount">0</span>)</h3>
+            <button type="button" class="close-btn" id="closeCartDrawerBtn" aria-label="Tutup keranjang">&times;</button>
+        </div>
+
+        <div class="cart-drawer-body" id="drawerCartItems">
+            <!-- Diisi dinamis via app.js -->
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="breakdown-row">
+                <span>Subtotal Produk:</span>
+                <strong id="drawerSubtotal" class="accent-text">Rp 0</strong>
+            </div>
+            <p class="mini-note">Gunakan kode voucher &amp; hitung ongkir di halaman checkout.</p>
+            <button type="button" class="cta-btn full-width" id="goToCheckoutBtn">Lanjut ke Checkout</button>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         MODAL SIZE GUIDE (PANDUAN UKURAN)
+         ========================================================= -->
+    <div class="modal-overlay" id="sizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle">
         <div class="modal-box">
-            <button class="close-modal" onclick="closeModal()">&times;</button>
-            <img src="" alt="Preview Produk" class="modal-img" id="modalImg">
-            <h3 id="modalTitle" style="font-size: 20px; margin-bottom: 6px;"></h3>
-            <p id="modalPrice" style="color: #ff7eb3; font-weight: 700; font-size: 18px; margin-bottom: 10px;"></p>
-            <p id="modalDesc" style="color: #a0a0a8; font-size: 14px;"></p>
+            <button type="button" class="close-modal" id="closeSizeGuideBtn" aria-label="Tutup panduan ukuran">&times;</button>
+            <h3 id="sizeGuideTitle">📏 Panduan Ukuran (Size Chart)</h3>
+            <p class="modal-sub">Gunakan panduan berikut untuk memilih ukuran yang paling pas:</p>
 
-            <div class="variant-group">
-                <label>Pilih Varian / Ukuran:</label>
-                <div class="variant-options" id="modalVariants"></div>
+            <h4 class="table-heading">Ukuran Sepatu (EU / Panjang Kaki)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr><th>Size</th><th>Panjang Kaki (cm)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>39</td><td>24.5 cm</td></tr>
+                    <tr><td>40</td><td>25.0 cm</td></tr>
+                    <tr><td>41</td><td>26.0 cm</td></tr>
+                    <tr><td>42</td><td>26.5 cm</td></tr>
+                    <tr><td>43</td><td>27.5 cm</td></tr>
+                </tbody>
+            </table>
+
+            <h4 class="table-heading">Ukuran Pakaian / Outerwear (cm)</h4>
+            <table class="size-table">
+                <thead>
+                    <tr><th>Size</th><th>Lebar Dada</th><th>Panjang Badan</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>M</td><td>52 cm</td><td>68 cm</td></tr>
+                    <tr><td>L</td><td>54 cm</td><td>70 cm</td></tr>
+                    <tr><td>XL</td><td>56 cm</td><td>72 cm</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX LOOK BOOK
+         ========================================================= -->
+    <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true">
+        <div class="lightbox-box">
+            <button type="button" class="close-modal" id="closeLightboxBtn" aria-label="Tutup galeri">&times;</button>
+            <img src="" alt="Preview Look Book" id="lightboxImg">
+            <p id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL SUKSES SETELAH CHECKOUT WHATSAPP
+         ========================================================= -->
+    <div class="modal-overlay" id="checkoutSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+        <div class="modal-box center-text">
+            <div class="success-icon">✅</div>
+            <h3 id="successModalTitle">Pesanan Siap Dikirim ke WhatsApp!</h3>
+            <p class="order-id-pill">Nomor Pesanan: <strong id="generatedOrderId">VR-000</strong></p>
+            <p class="modal-sub">Tab WhatsApp telah dibuka dengan format pesanan lengkap. Jika belum terbuka otomatis, klik tombol di bawah.</p>
+            <div class="modal-actions-stack">
+                <a href="#" target="_blank" rel="noopener" class="wa-submit-btn" id="reopenWaLink">Buka Ulang WhatsApp</a>
+                <button type="button" class="secondary-btn full-width" id="clearCartAfterOrderBtn">Kosongkan Keranjang</button>
+                <button type="button" class="text-muted-btn" id="closeSuccessModalBtn">Tutup</button>
             </div>
-
-            <button class="cta-btn" style="width: 100%; border: none; cursor: pointer; margin-top: 10px;" onclick="confirmAddToCart()">
-                + Masukkan ke Keranjang
-            </button>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toastNotif">Produk ditambahkan ke keranjang!</div>
+    <div class="toast" id="toastNotif" role="status" aria-live="polite"></div>
 
-    <!-- Floating WhatsApp Chat -->
-    <a href="https://wa.me/6288225370995?text=Halo%20Admin%20Viorise,%20saya%20ingin%20bertanya%20tentang%20produk..." target="_blank" class="floating-wa">
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6288225370995?text=Halo%20Admin%20Viorise,%20saya%20ingin%20bertanya%20tentang%20produk..." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat admin via WhatsApp">
         💬 Tanya Admin
     </a>
 
-    <!-- Footer -->
-    <footer id="footer-info">
+    <!-- Footer & Newsletter -->
+    <footer class="site-footer">
         <div class="footer-grid">
             <div class="footer-col">
-                <a href="#home" class="logo" style="display: inline-block; margin-bottom: 12px;">VIORISE</a>
-                <p>Destinasi fashion dan aksesoris minimalis modern dengan harga terjangkau dan kualitas terpercaya.</p>
+                <a href="#/" data-route="/" class="logo footer-logo">VIORISE</a>
+                <p>Destinasi fashion, jam tangan, sepatu, dan aksesoris minimalis modern untuk melengkapi gaya harianmu.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label for="newsletterEmail" class="sr-only">Email untuk promo eksklusif</label>
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email untuk kode promo..." required>
+                    <button type="submit" class="cta-btn">Daftar</button>
+                </form>
+                <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
             </div>
+
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="#/" data-route="/">Katalog Produk</a>
+                <a href="#/lookbook" data-route="/lookbook">Look Book 2026</a>
+                <a href="#/about" data-route="/about">Tentang Viorise</a>
+                <a href="#/wishlist" data-route="/wishlist">Wishlist Saya</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Bantuan &amp; Kebijakan</h4>
+                <a href="#/faq" data-route="/faq">FAQ (Cara Pesan &amp; Retur)</a>
+                <a href="#/terms" data-route="/terms">Syarat &amp; Ketentuan</a>
+                <a href="#/checkout" data-route="/checkout">Halaman Checkout</a>
+            </div>
+
             <div class="footer-col">
                 <h4>Layanan Pelanggan</h4>
-                <p>Jam Operasional: Senin - Sabtu (09.00 - 21.00 WIB)</p>
+                <p>Senin – Sabtu: 09.00 – 21.00 WIB</p>
                 <p>Pengiriman setiap hari pukul 16.00 WIB</p>
-                <p>Garansi tukar barang maksimal 3 hari setelah diterima (wajib video unboxing)</p>
-            </div>
-            <div class="footer-col">
-                <h4>Hubungi & Ikuti Kami</h4>
-                <a href="https://wa.me/6288225370995" target="_blank">WhatsApp: +62 882-2537-0995</a>
-                <a href="#trending">TikTok Official Viorise</a>
-                <a href="#products">Katalog Terbaru</a>
+                <a href="https://wa.me/6288225370995" target="_blank" rel="noopener">WhatsApp: +62 882-2537-0995</a>
             </div>
         </div>
         <div class="footer-bottom">
-            © 2026 Viorise Store. All rights reserved.
+            <p>&copy; 2026 Viorise Store. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        // --- 1. DATA KATALOG PRODUK (Mudah ditambah/edit di sini) ---
-        const products = [
-            {
-                id: "p1",
-                name: "Viorise Minimalist Watch",
-                price: 349000,
-                badge: "Best Seller",
-                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60",
-                desc: "Jam tangan analog minimalis dengan strap kulit sintetis premium dan ketahanan air 3 ATM. Cocok untuk acara formal maupun kasual.",
-                variants: ["Silver - Black Strap", "Rose Gold - Brown", "Full Matte Black"]
-            },
-            {
-                id: "p2",
-                name: "Aero Comfort Sneakers",
-                price: 529000,
-                badge: "New Arrival",
-                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60",
-                desc: "Sepatu sneakers ringan dengan bantalan empuk dan sirkulasi udara maksimal untuk aktivitas harian tanpa cepat lelah.",
-                variants: ["Size 39", "Size 40", "Size 41", "Size 42", "Size 43"]
-            },
-            {
-                id: "p3",
-                name: "Urban Sun Glasses",
-                price: 185000,
-                badge: "Limited",
-                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop&q=60",
-                desc: "Kacamata hitam frame ringan dengan perlindungan lensa UV400 anti silau. Termasuk hardcase dan kain pembersih.",
-                variants: ["Classic Black", "Tortoise Brown"]
-            },
-            {
-                id: "p4",
-                name: "Premium Wireless Audio",
-                price: 799000,
-                badge: "Top Rated",
-                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&auto=format&fit=crop&q=60",
-                desc: "Headphone nirkabel Bluetooth 5.3 dengan bass mendalam, baterai tahan hingga 30 jam, dan bantalan telinga super lembut.",
-                variants: ["Matte Black", "Off White"]
-            }
-        ];
-
-        // --- 2. RENDER KATALOG PRODUK ---
-        const productGrid = document.getElementById("productGrid");
-
-        function renderProducts() {
-            productGrid.innerHTML = products.map(product => `
-                <div class="product-card">
-                    <div>
-                        <div class="product-img-container" onclick="openModal('${product.id}')">
-                            <span class="product-badge">${product.badge}</span>
-                            <img src="${product.image}" alt="${product.name}" loading="lazy">
-                        </div>
-                        <h3 class="product-title">${product.name}</h3>
-                        <p class="product-desc">${product.desc}</p>
-                    </div>
-                    <div>
-                        <div class="product-price">Rp ${product.price.toLocaleString('id-ID')}</div>
-                        <button class="buy-btn" onclick="openModal('${product.id}')">Pilih Varian & Beli</button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        // --- 3. MODAL DETAIL & VARIAN ---
-        let activeProduct = null;
-        let selectedVariant = "";
-
-        function openModal(productId) {
-            activeProduct = products.find(p => p.id === productId);
-            if (!activeProduct) return;
-
-            document.getElementById("modalImg").src = activeProduct.image;
-            document.getElementById("modalTitle").innerText = activeProduct.name;
-            document.getElementById("modalPrice").innerText = "Rp " + activeProduct.price.toLocaleString('id-ID');
-            document.getElementById("modalDesc").innerText = activeProduct.desc;
-
-            selectedVariant = activeProduct.variants[0];
-            renderVariantChips();
-
-            document.getElementById("productModal").classList.add("active");
-        }
-
-        function renderVariantChips() {
-            const container = document.getElementById("modalVariants");
-            container.innerHTML = activeProduct.variants.map(v => `
-                <button type="button" 
-                    class="variant-chip ${v === selectedVariant ? 'selected' : ''}" 
-                    onclick="selectVariant('${v}')">
-                    ${v}
-                </button>
-            `).join("");
-        }
-
-        function selectVariant(variant) {
-            selectedVariant = variant;
-            renderVariantChips();
-        }
-
-        function closeModal() {
-            document.getElementById("productModal").classList.remove("active");
-        }
-
-        // --- 4. SISTEM KERANJANG (LOCALSTORAGE + QTY) ---
-        let cartData = JSON.parse(localStorage.getItem("viorise_cart")) || [];
-
-        function saveCart() {
-            localStorage.setItem("viorise_cart", JSON.stringify(cartData));
-            renderCart();
-        }
-
-        function confirmAddToCart() {
-            if (!activeProduct) return;
-
-            const existingIndex = cartData.findIndex(
-                item => item.id === activeProduct.id && item.variant === selectedVariant
-            );
-
-            if (existingIndex > -1) {
-                cartData[existingIndex].qty += 1;
-            } else {
-                cartData.push({
-                    id: activeProduct.id,
-                    name: activeProduct.name,
-                    price: activeProduct.price,
-                    variant: selectedVariant,
-                    qty: 1
-                });
-            }
-
-            saveCart();
-            closeModal();
-            showToast(`"${activeProduct.name} (${selectedVariant})" masuk keranjang!`);
-        }
-
-        function updateQty(index, delta) {
-            cartData[index].qty += delta;
-            if (cartData[index].qty <= 0) {
-                cartData.splice(index, 1);
-            }
-            saveCart();
-        }
-
-        function renderCart() {
-            const listContainer = document.getElementById("cartItemsList");
-            const totalDisplay = document.getElementById("cartTotalPriceDisplay");
-            const badgeCount = document.getElementById("cartCount");
-
-            const totalItems = cartData.reduce((sum, item) => sum + item.qty, 0);
-            badgeCount.innerText = totalItems;
-
-            if (cartData.length === 0) {
-                listContainer.innerHTML = '<div class="cart-empty">Keranjang Anda masih kosong. Yuk pilih produk di atas!</div>';
-                totalDisplay.innerText = "Rp 0";
-                return;
-            }
-
-            let grandTotal = 0;
-            listContainer.innerHTML = cartData.map((item, index) => {
-                const subtotal = item.price * item.qty;
-                grandTotal += subtotal;
-                return `
-                    <div class="cart-item">
-                        <div class="cart-item-info">
-                            <h4>${item.name}</h4>
-                            <div class="cart-item-variant">Varian: ${item.variant}</div>
-                            <div class="cart-item-price">Rp ${subtotal.toLocaleString('id-ID')}</div>
-                        </div>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
-                            <span style="font-weight: 600; min-width: 20px; text-align: center;">${item.qty}</span>
-                            <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-
-            totalDisplay.innerText = "Rp " + grandTotal.toLocaleString('id-ID');
-        }
-
-        // --- 5. NOTIFIKASI TOAST ---
-        function showToast(text) {
-            const toast = document.getElementById("toastNotif");
-            toast.innerText = text;
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2800);
-        }
-
-        // --- 6. CHECKOUT KE WHATSAPP ---
-        function checkoutToWhatsApp(event) {
-            event.preventDefault();
-
-            if (cartData.length === 0) {
-                showToast("Keranjang masih kosong, silakan pilih produk dulu!");
-                return;
-            }
-
-            const name = document.getElementById("custName").value.trim();
-            const phone = document.getElementById("custPhone").value.trim();
-            const address = document.getElementById("custAddress").value.trim();
-            const courier = document.getElementById("custCourier").value;
-
-            let itemText = "";
-            let grandTotal = 0;
-
-            cartData.forEach((item, index) => {
-                const subtotal = item.price * item.qty;
-                grandTotal += subtotal;
-                itemText += `${index + 1}. ${item.name} [${item.variant}] (${item.qty}x) = Rp ${subtotal.toLocaleString('id-ID')}\n`;
-            });
-
-            const waNumber = "6288225370995";
-            const message = `*FORMAT PESANAN - VIORISE STORE*\n\n` +
-                            `*Detail Pelanggan:*\n` +
-                            `• Nama: ${name}\n` +
-                            `• No. WA: ${phone}\n` +
-                            `• Alamat: ${address}\n` +
-                            `• Kurir: ${courier}\n\n` +
-                            `*Daftar Belanja:*\n${itemText}\n` +
-                            `*Subtotal Produk:* Rp ${grandTotal.toLocaleString('id-ID')}\n` +
-                            `*(Mohon info total ongkos kirimnya ya Admin)*\n\n` +
-                            `Terima kasih!`;
-
-            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, "_blank");
-        }
-
-        // Tutup modal jika klik di luar kotak
-        window.addEventListener("click", (e) => {
-            const modal = document.getElementById("productModal");
-            if (e.target === modal) closeModal();
-        });
-
-        // Inisialisasi saat halaman dimuat
-        renderProducts();
-        renderCart();
-    </script>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
